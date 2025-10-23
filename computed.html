@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <h3>{{message}}</h3>
+      <h3>{{reversedMessage}}</h3>
+    </div>
+    <script>
+      new Vue({
+        el: "#app",
+        data: { message: "hello Vue!" },
+        computed: {
+          reversedMessage() {
+            return this.message.split("").reverse().join("");
+            //message값을 거꾸로 뒤집어서 반환
+            //split("") -> 문자열을 한글자씩 쪼개서 -> 배열 ["h","e","l"...]
+            //reverse() -> 거꾸로 -> ["!","e","u",...]
+            //join("") -> 배열 합치기 -> 문자열 다시 만들기
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

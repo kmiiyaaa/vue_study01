@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <title>To Do List</title>
+  </head>
+  <body>
+    <div id="app">
+      <h2>나의 할 일 목록</h2>
+      <div class="input-area">
+        <input
+          v-model="newTodo"
+          placeholder="할 일을 입력하세요"
+          @keyup.enter="addTodo"
+        />
+        <button @click="addTodo" class="add-btn">추가</button>
+      </div>
+      <ul>
+        <li v-for="(todo, sindex) in todos" :key="index">
+          <span>{{todo}}</span>
+          <button @click="removeTodo" class="delete-btn">삭제</button>
+        </li>
+      </ul>
+    </div>
+    <script>
+      new Vue({
+        el: "#app",
+        data: {
+          newTodo: "", // ex) 입력내용 : "영화보기"
+          todos: ["공부하기", "점심 먹기"],
+        },
+        methods: {
+          //할일 추가 메서드
+          addTodo() {
+            if (this.newTodo.trim() === "") {
+              //true : 공란 입력 불가 , 문자열 입력 받을 때 trim 쓰는게 좋다
+              alert("내용을 입력하세요");
+            } else {
+              this.todos.push(this.newTodo);
+              this.newTodo = ""; // newTodo 공백으로 초기화 -> 내용 입력 후 input 입력창 공란으로 변경
+            }
+          },
+          //할일 삭제 메서드
+          removeTodo(index) {
+            this.todos.splice(index, 1); // splice(시작위치, 삭제할요소갯수)
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
